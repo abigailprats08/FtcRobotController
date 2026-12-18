@@ -18,6 +18,7 @@ public class BIOBUZZ2027TeleOp extends OpMode {
     // variable called intakePower is for the intake input on driver 1 controller
     double rotationAngle;
     boolean flipperActivated;
+    boolean launchSequenceActivated;
 
     @Override
     public void init() {
@@ -59,8 +60,16 @@ public class BIOBUZZ2027TeleOp extends OpMode {
         storageWheel.setStorageWheelAngle(rotationAngle);
 
         //flipper controls
-        flipperActivated = gamepad2.left_trigger > 0.5;
+        flipperActivated = gamepad2.dpad_up;
 
+        storageWheel.flipper(flipperActivated);
+
+        //launch sequence controls
+        if (gamepad2.left_trigger > 0.5) {
+            launchSequenceActivated = true;
+        }
+        storageWheel.launchSequence(launchSequenceActivated);
+        
     }
 
 }
