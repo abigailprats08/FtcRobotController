@@ -19,6 +19,7 @@ public class BIOBUZZ2027TeleOp extends OpMode {
     double rotationAngle;
     boolean flipperActivated;
     boolean launchSequenceActivated;
+    private boolean yButtonPressed;
 
     @Override
     public void init() {
@@ -31,6 +32,13 @@ public class BIOBUZZ2027TeleOp extends OpMode {
 
     @Override
     public void loop() {
+        //CHANGE THIS CODE LATER TO GAMEPAD 2
+        //y button boolean test
+        if (gamepad1.y && !yButtonPressed) {
+            yButtonPressed = true;
+        }
+        yButtonPressed = gamepad1.y;
+
         //arcade drive controls
         throttle = -gamepad1.left_stick_y;
         spin = gamepad1.right_stick_x;
@@ -49,7 +57,7 @@ public class BIOBUZZ2027TeleOp extends OpMode {
         } else if (gamepad2.x) {
             rotationAngle = 0.9;
 
-        } else if (gamepad2.y) {
+        } else if (yButtonPressed) {
             rotationAngle = 0.6;
 
         } else if (gamepad2.b) {
@@ -69,7 +77,7 @@ public class BIOBUZZ2027TeleOp extends OpMode {
             launchSequenceActivated = true;
         }
         storageWheel.launchSequence(launchSequenceActivated);
-        
+
     }
 
 }
