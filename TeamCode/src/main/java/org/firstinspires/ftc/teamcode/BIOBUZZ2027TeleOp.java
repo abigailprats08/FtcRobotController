@@ -19,7 +19,8 @@ public class BIOBUZZ2027TeleOp extends OpMode {
     double rotationAngle;
     boolean flipperActivated;
     boolean launchSequenceActivated;
-    private boolean yButtonPressed;
+    private boolean wyButtonPressed = false;
+    private boolean yButtonPressed = false;
 
     @Override
     public void init() {
@@ -32,12 +33,13 @@ public class BIOBUZZ2027TeleOp extends OpMode {
 
     @Override
     public void loop() {
+
         //CHANGE THIS CODE LATER TO GAMEPAD 2
         //y button boolean test
-        if (gamepad1.y && !yButtonPressed) {
+        if (gamepad1.y && !wyButtonPressed) {
             yButtonPressed = true;
         }
-        yButtonPressed = gamepad1.y;
+        wyButtonPressed = gamepad1.y;
 
         //arcade drive controls
         throttle = -gamepad1.left_stick_y;
@@ -53,30 +55,35 @@ public class BIOBUZZ2027TeleOp extends OpMode {
         //storage wheel controls
         if (gamepad2.a) {
             rotationAngle = 0.0;
-            
+
         } else if (gamepad2.x) {
             rotationAngle = 0.9;
 
-        } else if (yButtonPressed) {
+
+        } else if (gamepad2.y) {
             rotationAngle = 0.6;
 
-        } else if (gamepad2.b) {
+        }
+        //rotationAngle = 0.6;
+
+        else if (gamepad2.b) {
             rotationAngle = 0.3;
 
         }
-
         storageWheel.setStorageWheelAngle(rotationAngle);
 
-        //flipper controls
-        flipperActivated = gamepad2.dpad_up;
 
-        storageWheel.flipper(flipperActivated);
+        //flipper controls
+        // flipperActivated = gamepad2.dpad_up;
+
+        //storageWheel.flipper(flipperActivated);
 
         //launch sequence controls
         if (gamepad2.left_trigger > 0.5) {
             launchSequenceActivated = true;
         }
-        storageWheel.launchSequence(launchSequenceActivated);
+
+        //storageWheel.launchSequence(launchSequenceActivated);
 
     }
 
