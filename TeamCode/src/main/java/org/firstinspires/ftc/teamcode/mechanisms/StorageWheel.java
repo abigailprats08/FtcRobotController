@@ -21,33 +21,26 @@ public class StorageWheel {
 
     }
 
-    public void flipper(boolean flipperActivated) {
-        if (flipperActivated) {
-            storageWheelFlipper.setPosition(0.2);
-
-        } else {
-            storageWheelFlipper.setPosition(0.0);
-
-        }
+    public void flipper(double flipperAngle) {
+        storageWheelFlipper.setPosition(flipperAngle);
     }
 
     public void launchSequence(boolean launchSequenceActivated) {
         //round one firing sequence
 
         if (launchSequenceActivated && storageCounter == 0) {
-            storageWheelRotation.setPosition(0.0);
+            storageWheelRotation.setPosition(0.02);
             time.reset();
             storageCounter = storageCounter + 1;
 
         }
-        if (time.milliseconds() == 500 && storageCounter == 1) {
-            storageWheelFlipper.setPosition(0.2);
+        if (time.seconds() >= 1.0 && storageCounter == 1) {
+            storageWheelFlipper.setPosition(0.66);
             time.reset();
             storageCounter = storageCounter + 1;
 
-        }
-        if (time.milliseconds() == 100 && storageCounter == 2) {
-            storageWheelFlipper.setPosition(0.0);
+        } if (time.seconds() >= 0.5 && storageCounter == 2) {
+            storageWheelFlipper.setPosition(0.51);
             time.reset();
             storageCounter = storageCounter + 1;
 
@@ -55,20 +48,20 @@ public class StorageWheel {
 
         //round two firing sequence
 
-        if (time.milliseconds() == 100 && storageCounter == 3) {
-            storageWheelRotation.setPosition(0.3);
+        if (time.seconds() >= 0.5 && storageCounter == 3) {
+            storageWheelRotation.setPosition(0.35);
             time.reset();
             storageCounter = storageCounter + 1;
 
         }
-        if (time.milliseconds() == 500 && storageCounter == 4) {
-            storageWheelFlipper.setPosition(0.2);
+        if (time.seconds() >= 1.0 && storageCounter == 4) {
+            storageWheelFlipper.setPosition(0.66);
             time.reset();
             storageCounter = storageCounter + 1;
 
         }
-        if (time.milliseconds() == 100 && storageCounter == 5) {
-            storageWheelFlipper.setPosition(0.0);
+        if (time.seconds() >= 0.5 && storageCounter == 5) {
+            storageWheelFlipper.setPosition(0.51);
             time.reset();
             storageCounter = storageCounter + 1;
 
@@ -76,20 +69,20 @@ public class StorageWheel {
 
         //round three firing sequence
 
-        if (time.milliseconds() == 100 && storageCounter == 6) {
-            storageWheelRotation.setPosition(0.6);
+        if (time.seconds() >= 0.5 && storageCounter == 6) {
+            storageWheelRotation.setPosition(0.7);
             time.reset();
             storageCounter = storageCounter + 1;
 
         }
-        if (time.milliseconds() == 500 && storageCounter == 7) {
-            storageWheelFlipper.setPosition(0.2);
+        if (time.seconds() >= 1.0 && storageCounter == 7) {
+            storageWheelFlipper.setPosition(0.66);
             time.reset();
             storageCounter = storageCounter + 1;
 
         }
-        if (time.milliseconds() == 100 && storageCounter == 8) {
-            storageWheelFlipper.setPosition(0.0);
+        if (time.seconds() >= 0.5 && storageCounter == 8) {
+            storageWheelFlipper.setPosition(0.51);
             time.reset();
             storageCounter = storageCounter + 1;
 
@@ -97,20 +90,20 @@ public class StorageWheel {
 
         //round four firing sequence
 
-        if (time.milliseconds() == 100 && storageCounter == 9) {
-            storageWheelRotation.setPosition(0.9);
+        if (time.seconds() >= 0.5 && storageCounter == 9) {
+            storageWheelRotation.setPosition(1.0);
             time.reset();
             storageCounter = storageCounter + 1;
 
         }
-        if (time.milliseconds() == 500 && storageCounter == 10) {
-            storageWheelFlipper.setPosition(0.2);
+        if (time.seconds() >= 1.0 && storageCounter == 10) {
+            storageWheelFlipper.setPosition(0.66);
             time.reset();
             storageCounter = storageCounter + 1;
 
         }
-        if (time.milliseconds() == 100 && storageCounter == 11) {
-            storageWheelFlipper.setPosition(0.0);
+        if (time.seconds() >= 0.5 && storageCounter == 11) {
+            storageWheelFlipper.setPosition(0.51);
             time.reset();
             storageCounter = 0;
 

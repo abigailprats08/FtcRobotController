@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode;
 
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.mechanisms.ArcadeDrive;
 import org.firstinspires.ftc.teamcode.mechanisms.Intake;
@@ -12,17 +13,15 @@ public class BIOBUZZ2027TeleOp extends OpMode {
     ArcadeDrive arcadeDrive = new ArcadeDrive();
     Intake intake = new Intake();
     StorageWheel storageWheel = new StorageWheel();
+    ElapsedTime flipperTime = new ElapsedTime();
 
     double throttle, spin;
     double intakePower;
     // variable called intakePower is for the intake input on driver 1 controller
     double rotationAngle;
-    boolean flipperActivated;
+    boolean flipperActivated = false;
     boolean launchSequenceActivated;
-    private double yTargetPosition = 0.0;
-    private double xTargetPosition = 0.0;
-    private double aTargetPosition = 0.0;
-    private double bTargetPosition = 0.0;
+    double flipperAngle;
 
     @Override
     public void init() {
@@ -35,28 +34,6 @@ public class BIOBUZZ2027TeleOp extends OpMode {
 
     @Override
     public void loop() {
-        //target position variable tweaks
-        if (gamepad2.dpad_up) {
-            yTargetPosition += 0.1;
-
-        }
-        telemetry.addData("target servo position", yTargetPosition);
-        if (gamepad2.dpad_left) {
-            xTargetPosition += 0.1;
-
-        }
-        telemetry.addData("target servo position", xTargetPosition);
-        if (gamepad2.dpad_down) {
-            aTargetPosition += 0.1;
-
-        }
-        telemetry.addData("target servo position", aTargetPosition);
-        if (gamepad2.dpad_right) {
-            bTargetPosition += 0.1;
-
-        }
-        telemetry.addData("target servo position", bTargetPosition);
-
         //arcade drive controls
         throttle = -gamepad1.left_stick_y;
         spin = gamepad1.right_stick_x;
@@ -70,33 +47,47 @@ public class BIOBUZZ2027TeleOp extends OpMode {
 
         //storage wheel controls
         if (gamepad2.a) {
-            rotationAngle = 0.0 + aTargetPosition;
+            rotationAngle = 0.02;
 
         } else if (gamepad2.x) {
-            rotationAngle = 0.9 + xTargetPosition;
-
+            rotationAngle = 0.35;
 
         } else if (gamepad2.y) {
-            rotationAngle = 0.6 + yTargetPosition;
+            rotationAngle = 0.7;
 
         } else if (gamepad2.b) {
-            rotationAngle = 0.3 + bTargetPosition;
+            rotationAngle = 1;
 
         }
 
         storageWheel.setStorageWheelAngle(rotationAngle);
 
         //flipper controls
-        //flipperActivated = gamepad2.dpad_up;
+        if (!flipperActivated) {
+            flipperAngle = 0.51;
 
-        //storageWheel.flipper(flipperActivated);
+        } if (gamepad2.dpad_up) {
+            flipperAngle = 0.66;
+            flipperActivated = true;
+            flipperTime.reset();
 
-        //launch sequence controls
-        if (gamepad2.left_trigger > 0.5) {
-            launchSequenceActivated = true;
+        } if (flipperActivated && flipperTime.seconds() >= 0.5) {
+            flipperAngle = 0.51;
+            flipperActivated = false;
+
         }
 
-        storageWheel.launchSequence(launchSequenceActivated);
+        telemetry.addData("flipper activated", flipperActivated);
+        telemetry.addData("flipper time", flipperTime);
+
+        storageWheel.flipper(flipperAngle);
+
+        //launch sequence controls
+        //if (gamepad2.left_trigger > 0.5) {
+            //launchSequenceActivated = true;
+        //}
+
+        //storageWheel.launchSequence(launchSequenceActivated);
 
     }
 
