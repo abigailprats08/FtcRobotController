@@ -26,7 +26,7 @@ public class StorageWheel {
             storageWheelFlipper.setPosition(0.2);
 
         } else {
-            storageWheelRotation.setPosition(0.0);
+            storageWheelFlipper.setPosition(0.0);
 
         }
     }
